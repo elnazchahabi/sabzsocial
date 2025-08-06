@@ -1,0 +1,23 @@
+{# social/templates/social/post_list_by_tag.html #}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>پست‌های با تگ {{ tag.name }}</title>
+</head>
+<body>
+  <h1>پست‌های با تگ «{{ tag.name }}»</h1>
+
+  <ul>
+    {% for post in posts %}
+      <li>
+        <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+      </li>
+    {% empty %}
+      <li>هیچ پستی با این تگ یافت نشد.</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{% url 'social:post_list' %}">بازگشت به همهٔ پست‌ها</a></p>
+</body>
+</html>

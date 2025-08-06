@@ -1,0 +1,6 @@
+<!-- templates/registration/register.html -->
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">ثبت‌نام</button>
+</form>

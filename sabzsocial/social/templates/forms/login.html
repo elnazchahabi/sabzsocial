@@ -1,0 +1,27 @@
+
+{% block content %}
+<section class="vh-100">
+    <div class="container py-5 h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+<div class="col-xl-5 col-lg-6 col-md-8">
+                <!-- Chart START -->
+                <div class="card border h-100">
+                    <!-- Card body -->
+                    <div class="card-body">
+            <!-- Form START -->
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+     <button class="btn btn-primary" type="submit">ورود</button>
+    </form>
+    <p> <a href="{% url 'social:password_reset' %}">آیا رمز خود را فراموش کرده اید؟</a> </p>
+
+                        <!-- Form END -->
+        </div>
+    </div><!-- Chart END -->
+</div>
+    </div>
+    </div>
+</section>
+{% endblock %}

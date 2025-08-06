@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {# --- توضیحات سئو --- #}
+    <meta name="description" content="{% block description %}توضیحات پیش‌فرض سایت{% endblock %}">
+    <meta name="keywords" content="{% block keywords %}کلیدواژه‌ها، سایت، شبکه اجتماعی{% endblock %}">
+
+    {# --- Open Graph برای شبکه‌های اجتماعی --- #}
+    <meta property="og:title" content="{% block og_title %}نام شبکه اجتماعی{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}توضیح کوتاه برای شبکه اجتماعی{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{% static 'img/social_share_image.png' %}{% endblock %}">
+
+    <title>{% block title %}نام شبکه اجتماعی{% endblock %}</title>
+
+    {# --- آیکون‌ها --- #}
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'img/favicons/apple-touch-icon.png' %}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{% static 'img/favicons/apple-touch-icon-72x72.png' %}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{% static 'img/favicons/apple-touch-icon-114x114.png' %}">
+
+    {# --- CSS فایل‌ها --- #}
+    <link rel="stylesheet" href="{% static 'css/font.css' %}">
+    <link rel="stylesheet" href="{% static 'css/demos/photo.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_head %}{% endblock %}
+
+    <script src="{% static 'js/modernizr-custom.js' %}"></script>
+</head>
+<body>
+
+    {% include 'partials/header.html' %}
+    {% include 'partials/navigation.html' %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    {# --- اسکریپت‌ها --- #}
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

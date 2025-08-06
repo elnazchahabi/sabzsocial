@@ -1,0 +1,19 @@
+<!-- social/templates/social/create_post.html -->
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>ایجاد پست جدید</title>
+</head>
+<body>
+    <h1>ایجاد پست جدید</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">ایجاد پست</button>
+    </form>
+
+    <a href="{% url 'social:post_list' %}">بازگشت به لیست پست‌ها</a>
+</body>
+</html>

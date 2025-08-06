@@ -1,0 +1,148 @@
+{% extends 'parent/base.html' %}
+{% load thumbnail %}
+{% load static %}
+
+{% block title %} پروفایل {{ user.username }} {% endblock %}
+
+{% block content %}
+<section class="profile-two">
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-lg-3">
+                <aside id="leftsidebar" class="sidebar">
+                    <ul class="list">
+                        <li>
+                            <div class="user-info">
+                                <div class="image">
+                                    <a href="#">
+                                        {% if user.photo %}
+                                            <img src="{% thumbnail user.photo 150x150 crop='smart' %}" class="img-responsive img-circle" alt="User">
+                                        {% else %}
+                                            <img src="{% static 'images/profile/Avatar.png' %}" class="img-responsive img-circle" alt="Default Avatar">
+                                        {% endif %}
+                                    </a>
+                                </div>
+                                <div class="detail">
+                                    <h4>{{ user.get_full_name }}</h4>
+                                    <small>@{{ user.username }}</small>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <small class="text-muted"><a href="#">{{ post_count }} پست<em class="fa fa-angle-left pull-left"></em></a></small><br />
+                            <small class="text-muted"><a href="{% url 'social:user_contact' user.username 'followers' %}">{{ followers_count }} دنبال کننده<em class="fa fa-angle-left pull-left"></em></a></small><br />
+                            <small class="text-muted"><a href="{% url 'social:user_contact' user.username 'following' %}">{{ following_count }} دنبال شونده<em class="fa fa-angle-left pull-left"></em></a></small>
+                            <hr>
+                            <small class="text-muted">درباره:</small>
+                            <p>{{ user.bio|default:"-" }}</p>
+                            <hr>
+                            <small class="text-muted">شغل:</small>
+                            <p>{{ user.job|default:"-" }}</p>
+                            <hr>
+                            <small class="text-muted">تاریخ تولد:</small>
+                            <p>{{ user.date_of_birth|date:"Y/m/d"|default:"-" }}</p>
+                            <hr>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+
+            <div class="col-lg-6" style="background: #fff;">
+                <div class="row">
+                    {% for post in my_posts %}
+                    <div class="col-lg-6">
+                        <a href="#myModal-{{ post.id }}" data-toggle="modal">
+                            <div class="explorebox" style="background: linear-gradient( rgba(34,34,34,0.2), rgba(34,34,34,0.2)), url('{% if post.images.first %}{{ post.images.first.image_file.url }}{% else %}{% static 'images/default-post.jpg' %}{% endif %}') no-repeat; background-size: cover; background-position: center center;">
+                                <div class="explore-top">
+                                    <div class="explore-like"><i class="fa fa-heart"></i> <span>{{ post.total_likes }}</span></div>
+                                    <div class="explore-circle pull-left"><span>{{ post.total_saves }}&nbsp;</span><i class="far fa-bookmark"></i></div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    {% include 'partials/my-modal.html' with post=post %}
+                    {% empty %}
+                        <p class="text-center">این کاربر هنوز پستی منتشر نکرده است.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="trending-box">
+                    <h4>آخرین دنبال‌شوندگان</h4>
+                </div>
+                <div class="suggestion-box full-width">
+                    {% for flw in following %}
+                        <div class="suggestion-body">
+                            <a href="{{ flw.get_absolute_url }}">
+                                {% if flw.photo %}
+                                    <img class="img-responsive img-circle" src="{% thumbnail flw.photo 50x50 crop='smart' %}" alt="">
+                                {% else %}
+                                    <img class="img-responsive img-circle" src="{% static 'images/profile/Avatar.png' %}" alt="">
+                                {% endif %}
+                                <div class="name-box">
+                                    <h4>{{ flw.get_full_name }}</h4>
+                                    <span>@{{ flw.username }}</span>
+                                </div>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="trending-box">
+                    <h4>آخرین دنبال‌کنندگان</h4>
+                </div>
+                <div class="suggestion-box full-width">
+                    {% for follower in followers %}
+                        <div class="suggestion-body">
+                             <a href="{{ follower.get_absolute_url }}">
+                                {% if follower.photo %}
+                                    <img class="img-responsive img-circle" src="{% thumbnail follower.photo 50x50 crop='smart' %}" alt="">
+                                {% else %}
+                                    <img class="img-responsive img-circle" src="{% static 'images/profile/Avatar.png' %}" alt="">
+                                {% endif %}
+                                <div class="name-box">
+                                    <h4>{{ follower.get_full_name }}</h4>
+                                    <span>@{{ follower.username }}</span>
+                                </div>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="trending-box">
+                    <h4>پست‌های ذخیره شده</h4>
+                </div>
+                <div class="trending-box">
+                    {% for post in saved_posts %}
+                        <div class="row" style="margin-bottom: 10px;">
+                            <div class="col-lg-12">
+                                <a href="{{ post.get_absolute_url }}">
+                                    <img src="{% if post.images.first %}{{ post.images.first.image_file.url }}{% else %}{% static 'images/default-post.jpg' %}{% endif %}" class="img-responsive" alt="Image" />
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/base.js' %}"></script>
+<script src="{% static 'plugins/slimscroll/jquery.slimscroll.js' %}"></script>
+<script>
+$('#Slim,#Slim2').slimScroll({
+    height: "auto",
+    position: 'right',
+    railVisible: true,
+    alwaysVisible: true,
+    size: "8px",
+});
+</script>
+
+{% endblock %}

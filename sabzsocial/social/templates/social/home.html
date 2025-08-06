@@ -1,0 +1,69 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}نام شبکه اجتماعی{% endblock %}</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- توضیحات سئو -->
+    {% block description %}
+        <meta name="description" content="توضیحات پیش‌فرض سایت">
+    {% endblock %}
+    
+    {% block keywords %}
+        <meta name="keywords" content="کلمات کلیدی پیش‌فرض">
+    {% endblock %}
+
+    <!-- متا تگ‌های Open Graph -->
+    {% block og_title %}
+        <meta property="og:title" content="{% block title %}نام شبکه اجتماعی{% endblock %}">
+    {% endblock %}
+
+    {% block og_description %}
+        <meta property="og:description" content="توضیحات پیش‌فرض سایت">
+    {% endblock %}
+
+    {% block og_url %}
+        <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    {% endblock %}
+
+    {% block og_image %}
+        <meta property="og:image" content="{% static 'img/social_share_image.png' %}">
+    {% endblock %}
+
+    <!-- آیکون‌ها -->
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'img/favicons/apple-touch-icon.png' %}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{% static 'img/favicons/apple-touch-icon-72x72.png' %}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{% static 'img/favicons/apple-touch-icon-114x114.png' %}">
+
+    <!-- استایل‌ها -->
+    <link rel="stylesheet" href="{% static 'css/demos/photo.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font.css' %}">
+    {# <link rel="stylesheet" href="{% static 'css/style.css' %}"> #}
+
+    <!-- اسکریپت‌ها -->
+    <script src="{% static 'js/modernizr-custom.js' %}"></script>
+
+    <!-- پشتیبانی از IE8 -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% include 'partials/header.html' %}
+    {% include 'partials/navigation.html' %}
+
+    {% block content %}{% endblock %}
+
+    {% include 'partials/footer.html' %}
+</body>
+</html>

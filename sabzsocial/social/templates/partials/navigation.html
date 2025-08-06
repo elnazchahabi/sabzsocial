@@ -1,0 +1,79 @@
+<!-- ==============================================
+     Navigation Section - Table Style
+     =============================================== -->
+<section class="nav-sec py-3 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="nav-table d-flex justify-content-between text-center">
+
+            <a href="{% url 'social:post_list' %}" class="nav-cell text-dark">
+                <em class="fa fa-home fa-2x mb-1"></em>
+                <div>خانه</div>
+            </a>
+
+            <a href="{% url 'social:post_list' %}" class="nav-cell text-muted">
+                <em class="fa fa-list-ul fa-2x mb-1"></em>
+                <div>پیام</div>
+            </a>
+
+            <a href="{% url 'social:create_post' %}" class="nav-cell text-dark">
+                <em class="fab fa-instagram fa-2x mb-1"></em>
+                <div>ایجاد پست</div>
+            </a>
+
+            <a href="{% url 'social:user_list' %}" class="nav-cell text-muted">
+                <em class="fa fa-align-left fa-2x mb-1"></em>
+                <div>کاربران</div>
+            </a>
+
+            <a href="{% url 'social:profile' %}" class="nav-cell text-success">
+                <em class="fa fa-user fa-2x mb-1"></em>
+                <div>پروفایل</div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<style>
+.nav-table {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    display: flex; /* مطمئن بشیم کانتینر فلکس هست */
+}
+
+.nav-cell {
+    flex: 1;
+    padding: 15px 0;
+    border-left: 1px solid #ccc;
+    text-decoration: none;
+    display: flex;
+    flex-direction: row; /* اینجا مهمه، افقی شدن */
+    align-items: center; /* وسط چین عمودی */
+    justify-content: center; /* وسط چین افقی */
+    gap: 8px; /* فاصله بین آیکون و متن */
+    transition: background-color 0.2s ease;
+    color: inherit;
+}
+
+.nav-cell:first-child {
+    border-left: none;
+}
+
+.nav-cell:hover {
+    background-color: #f5f5f5;
+    color: #007bff !important;
+}
+
+.nav-cell em {
+    /* حذف margin-bottom چون الان افقی هست */
+    margin: 0;
+    font-size: 1.5rem; /* می‌تونی بزرگ‌ترش کنی */
+}
+
+.nav-cell div {
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap; /* جلوگیری از شکستن متن */
+}
+
+</style>

@@ -1,0 +1,7 @@
+
+<!-- templates/forms/edit_user.html -->
+<form method="POST">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    <button type="submit">ویرایش اطلاعات</button>
+</form>
